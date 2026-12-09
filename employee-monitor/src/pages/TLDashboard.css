@@ -1,0 +1,514 @@
+/* Team lead dashboard styles */
+
+.tl-page {
+  --ink: #0f1b2d;
+  --ink-soft: #4a5568;
+  --paper: #f4f6f8;
+  --surface: #ffffff;
+  --accent: #0b6e99;
+  --accent-dark: #084f6f;
+  --line: #d5dce3;
+  --ok-bg: #e3f4ea;
+  --ok-text: #14683a;
+  --warn-bg: #fdf1d8;
+  --warn-text: #8a5a00;
+  --danger-bg: #fdecea;
+  --danger-text: #b42318;
+  --info-bg: #e2eff6;
+  --info-text: #084f6f;
+
+  min-height: 100vh;
+  padding: 1.5rem clamp(1rem, 4vw, 3rem) 3rem;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+  box-sizing: border-box;
+}
+
+.tl-page *,
+.tl-page *::before,
+.tl-page *::after {
+  box-sizing: border-box;
+}
+
+/* Header */
+.tl-header {
+  max-width: 900px;
+  margin: 0 auto 1.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.tl-header h1 {
+  margin: 0;
+  font-size: 1.6rem;
+  letter-spacing: -0.01em;
+}
+
+.tl-header p {
+  margin: 0.25rem 0 0;
+  color: var(--ink-soft);
+}
+
+.tl-signout {
+  font: inherit;
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.tl-signout:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* Cards */
+.tl-card {
+  max-width: 900px;
+  margin: 0 auto 1.25rem;
+  padding: 1.5rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+
+.tl-card h2 {
+  margin: 0 0 1rem;
+  font-size: 1.15rem;
+}
+
+.tl-empty {
+  margin: 0;
+  color: var(--ink-soft);
+}
+
+/* Team attendance list */
+.tl-team {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.tl-team li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.7rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.tl-team li:last-child {
+  border-bottom: none;
+}
+
+/* Badges (attendance) and status pills (tasks) */
+.tl-badge,
+.tl-status {
+  display: inline-block;
+  padding: 0.15rem 0.65rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.tl-badge-present,
+.tl-status-approved {
+  background: var(--ok-bg);
+  color: var(--ok-text);
+}
+
+.tl-badge-incomplete,
+.tl-status-pending {
+  background: var(--warn-bg);
+  color: var(--warn-text);
+}
+
+.tl-badge-absent,
+.tl-status-rejected {
+  background: var(--danger-bg);
+  color: var(--danger-text);
+}
+
+.tl-status-submitted {
+  background: var(--info-bg);
+  color: var(--info-text);
+}
+
+/* Review items */
+.tl-review {
+  display: flex;
+  justify-content: space-between;
+  gap: 1.25rem;
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.tl-review:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.tl-review:first-of-type {
+  padding-top: 0;
+}
+
+.tl-review-info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.tl-review-info h3 {
+  margin: 0 0 0.25rem;
+  font-size: 1rem;
+}
+
+.tl-review-info p {
+  margin: 0 0 0.4rem;
+  color: var(--ink-soft);
+  font-size: 0.92rem;
+}
+
+.tl-proof {
+  width: 220px;
+  height: auto;
+  align-self: flex-start;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  object-fit: cover;
+}
+
+.tl-review-buttons {
+  display: flex;
+  gap: 0.6rem;
+  margin-top: 0.75rem;
+}
+
+.tl-approve,
+.tl-reject,
+.tl-primary {
+  font: inherit;
+  font-weight: 600;
+  padding: 0.6rem 1.2rem;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.tl-approve,
+.tl-primary {
+  border: none;
+  background: var(--accent);
+  color: #fff;
+}
+
+.tl-approve:hover,
+.tl-primary:hover {
+  background: var(--accent-dark);
+}
+
+.tl-reject {
+  border: 1px solid var(--danger-text);
+  background: var(--surface);
+  color: var(--danger-text);
+}
+
+.tl-reject:hover {
+  background: var(--danger-bg);
+}
+
+.tl-approve:focus-visible,
+.tl-reject:focus-visible,
+.tl-primary:focus-visible,
+.tl-signout:focus-visible {
+  outline: 3px solid rgba(11, 110, 153, 0.45);
+  outline-offset: 2px;
+}
+
+/* Forms */
+.tl-form,
+.tl-review-info {
+  --field-gap: 1rem;
+}
+
+.tl-form {
+  display: flex;
+  flex-direction: column;
+}
+
+.tl-page label {
+  font-size: 0.9rem;
+  font-weight: 600;
+  margin-bottom: 0.35rem;
+}
+
+.tl-page input[type="text"],
+.tl-page input[type="email"],
+.tl-page input[type="password"],
+.tl-page input[type="number"],
+.tl-page input[type="month"],
+.tl-page input[type="date"],
+.tl-page select,
+.tl-page textarea {
+  font: inherit;
+  width: 100%;
+  padding: 0.65rem 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: #fff;
+  color: var(--ink);
+  margin-bottom: var(--field-gap, 1rem);
+}
+
+.tl-page input:focus-visible,
+.tl-page select:focus-visible,
+.tl-page textarea:focus-visible {
+  outline: 3px solid rgba(11, 110, 153, 0.35);
+  border-color: var(--accent);
+}
+
+.tl-form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.tl-form-row label {
+  display: block;
+}
+
+.tl-table select {
+  margin-bottom: 0;
+  min-width: 11rem;
+}
+
+.tl-form .tl-primary {
+  align-self: flex-start;
+}
+
+.tl-error,
+.tl-success {
+  margin: 0 0 1rem;
+  padding: 0.6rem 0.8rem;
+  border-radius: 6px;
+  font-size: 0.9rem;
+}
+
+.tl-error {
+  background: var(--danger-bg);
+  color: var(--danger-text);
+}
+
+.tl-success {
+  background: var(--ok-bg);
+  color: var(--ok-text);
+}
+
+/* Task table */
+.tl-table-wrap {
+  overflow-x: auto;
+}
+
+.tl-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+
+.tl-table th,
+.tl-table td {
+  text-align: left;
+  padding: 0.65rem 0.5rem;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+
+.tl-table th {
+  font-size: 0.85rem;
+  color: var(--ink-soft);
+  font-weight: 600;
+}
+
+.tl-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.tl-remark {
+  margin-top: 0.2rem;
+  font-size: 0.85rem;
+  color: var(--ink-soft);
+}
+
+/* Mobile */
+@media (max-width: 640px) {
+  .tl-review {
+    flex-direction: column-reverse;
+  }
+
+  .tl-proof {
+    width: 100%;
+    max-width: 320px;
+  }
+
+  .tl-form-row {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .tl-card {
+    padding: 1.1rem;
+  }
+}
+
+/* ---------- Admin dashboard polish ---------- */
+
+/* Wider layout for the big admin tables */
+:root .tl-page:has(#add-user-heading) .tl-header,
+:root .tl-page:has(#add-user-heading) .tl-card {
+  max-width: 1200px;
+}
+
+/* Add user form: fields flow into as many columns as fit */
+:root .tl-page:has(#add-user-heading) .tl-form-row {
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+}
+
+/* Tables: scroll inside the card, header stays visible */
+:root .tl-page:has(#add-user-heading) .tl-table-wrap {
+  max-height: 30rem;
+  overflow: auto;
+}
+
+:root .tl-page:has(#add-user-heading) .tl-table thead th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  white-space: nowrap;
+  box-shadow: 0 1px 0 var(--line);
+}
+
+:root .tl-page:has(#add-user-heading) .tl-table td:first-child {
+  font-weight: 550;
+  white-space: nowrap;
+}
+
+/* Compact action buttons, kept on one line */
+:root .tl-page:has(#add-user-heading) .tl-table td:last-child {
+  white-space: nowrap;
+}
+
+:root .tl-page:has(#add-user-heading) .tl-table td .tl-signout,
+:root .tl-page:has(#add-user-heading) .tl-table td .tl-reject {
+  padding: 0.3rem 0.7rem;
+  font-size: 0.8rem;
+}
+
+/* Soft red Delete button */
+:root .tl-page:has(#add-user-heading) .tl-table td .tl-reject {
+  border-color: #fecdca;
+}
+
+:root .tl-page:has(#add-user-heading) .tl-table td .tl-reject:hover {
+  border-color: var(--danger-text);
+}
+
+/* Aligned numbers in every table */
+:root .tl-table td,
+:root .emp-table td {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Checkbox uses the accent colour */
+:root .tl-page input[type="checkbox"] {
+  accent-color: var(--accent);
+  width: 1rem;
+  height: 1rem;
+}
+
+/* Small gap between stacked sections inside a card */
+:root .tl-card .tl-table-wrap {
+  margin-top: 1rem;
+}
+
+/* ---------- Manager / team lead polish ---------- */
+
+/* Manager page: a bit wider for the meetings table */
+:root .tl-page:has(#tls-heading) .tl-header,
+:root .tl-page:has(#tls-heading) .tl-card {
+  max-width: 1100px;
+}
+
+/* Team list rows with a count pill */
+:root .tl-team li {
+  padding: 0.75rem 0.5rem;
+  border-radius: var(--radius-sm);
+  transition: background-color 0.12s ease;
+}
+
+:root .tl-team li:hover {
+  background: var(--paper);
+}
+
+:root .tl-team li > span:first-child {
+  font-weight: 550;
+}
+
+:root .tl-team .tl-remark {
+  margin: 0;
+  padding: 0.15rem 0.65rem;
+  font-size: 0.8rem;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+/* Review items as separate cards */
+:root .tl-review,
+:root .tl-review:first-of-type,
+:root .tl-review:last-child {
+  padding: 1.1rem 1.25rem;
+  margin-bottom: 0.9rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+}
+
+:root .tl-review:last-child {
+  margin-bottom: 0;
+}
+
+:root .tl-review-info h3 {
+  font-size: 1rem;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+}
+
+:root .tl-review-info p {
+  line-height: 1.5;
+}
+
+:root .tl-review-info input[type="text"] {
+  margin-bottom: 0.75rem;
+}
+
+:root .tl-review-buttons {
+  margin-top: 0.25rem;
+}
+
+/* Proof image: small, with a soft border */
+:root .tl-proof {
+  box-shadow: var(--shadow-sm);
+}
+
+/* Remark text that sits under table cells */
+:root .tl-table .tl-remark {
+  margin-top: 0.25rem;
+}

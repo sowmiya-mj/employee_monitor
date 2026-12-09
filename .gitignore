@@ -1,0 +1,36 @@
+# ---------- Python / Django ----------
+__pycache__/
+*.py[cod]
+venv/
+.venv/
+env/
+*.sqlite3
+*.sqlite3-journal
+db.sqlite3
+
+# Uploaded files (task proofs, manager reports)
+media/
+backend/media/
+
+# Environment files with secrets
+.env
+.env.*
+!.env.example
+
+# ---------- Node / Vite / React ----------
+node_modules/
+dist/
+build/
+.vite/
+*.local
+npm-debug.log*
+
+# ---------- Editors / OS ----------
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# ---------- Misc ----------
+*.zip
+*.log

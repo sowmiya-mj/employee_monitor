@@ -1,0 +1,441 @@
+/* Employee dashboard styles */
+
+.emp-page {
+  --ink: #0f1b2d;
+  --ink-soft: #4a5568;
+  --paper: #f4f6f8;
+  --surface: #ffffff;
+  --accent: #0b6e99;
+  --accent-dark: #084f6f;
+  --line: #d5dce3;
+  --ok-bg: #e3f4ea;
+  --ok-text: #14683a;
+  --warn-bg: #fdf1d8;
+  --warn-text: #8a5a00;
+  --danger-bg: #fdecea;
+  --danger-text: #b42318;
+
+  min-height: 100vh;
+  padding: 1.5rem clamp(1rem, 4vw, 3rem) 3rem;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+  box-sizing: border-box;
+}
+
+.emp-page *,
+.emp-page *::before,
+.emp-page *::after {
+  box-sizing: border-box;
+}
+
+/* Header */
+.emp-header {
+  max-width: 760px;
+  margin: 0 auto 1.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.emp-header h1 {
+  margin: 0;
+  font-size: 1.6rem;
+  letter-spacing: -0.01em;
+}
+
+.emp-header p {
+  margin: 0.25rem 0 0;
+  color: var(--ink-soft);
+}
+
+.emp-signout {
+  font: inherit;
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.emp-signout:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* Cards */
+.emp-card {
+  max-width: 760px;
+  margin: 0 auto 1.25rem;
+  padding: 1.5rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+
+.emp-card h2 {
+  margin: 0 0 1rem;
+  font-size: 1.15rem;
+}
+
+/* Today's times */
+.emp-times {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  margin: 0 0 1.25rem;
+}
+
+.emp-times dt {
+  font-size: 0.85rem;
+  color: var(--ink-soft);
+  margin-bottom: 0.2rem;
+}
+
+.emp-times dd {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+
+/* Main action button */
+.emp-action {
+  font: inherit;
+  font-weight: 600;
+  width: 100%;
+  padding: 0.9rem;
+  border: none;
+  border-radius: 8px;
+  background: var(--accent);
+  color: #fff;
+  cursor: pointer;
+}
+
+.emp-action:hover:not(:disabled) {
+  background: var(--accent-dark);
+}
+
+.emp-action:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+
+.emp-action:focus-visible,
+.emp-signout:focus-visible {
+  outline: 3px solid rgba(11, 110, 153, 0.45);
+  outline-offset: 2px;
+}
+
+.emp-done {
+  margin: 0;
+  padding: 0.8rem;
+  border-radius: 8px;
+  background: var(--ok-bg);
+  color: var(--ok-text);
+  font-weight: 600;
+  text-align: center;
+}
+
+/* Result message */
+.emp-message {
+  margin: 1rem 0 0;
+  padding: 0.7rem 0.9rem;
+  border-radius: 8px;
+  font-size: 0.95rem;
+}
+
+.emp-message-success {
+  background: var(--ok-bg);
+  color: var(--ok-text);
+}
+
+.emp-message-error {
+  background: var(--danger-bg);
+  color: var(--danger-text);
+}
+
+/* Testing checkbox */
+.emp-simulate {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 1rem;
+  font-size: 0.85rem;
+  color: var(--ink-soft);
+  cursor: pointer;
+}
+
+/* History table */
+.emp-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+
+.emp-table th,
+.emp-table td {
+  text-align: left;
+  padding: 0.6rem 0.5rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.emp-table th {
+  font-size: 0.85rem;
+  color: var(--ink-soft);
+  font-weight: 600;
+}
+
+.emp-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.emp-empty {
+  margin: 0;
+  color: var(--ink-soft);
+}
+
+/* Status badges */
+.emp-badge {
+  display: inline-block;
+  padding: 0.15rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.emp-badge-present {
+  background: var(--ok-bg);
+  color: var(--ok-text);
+}
+
+.emp-badge-incomplete {
+  background: var(--warn-bg);
+  color: var(--warn-text);
+}
+
+.emp-badge-absent {
+  background: var(--danger-bg);
+  color: var(--danger-text);
+}
+
+/* Mobile */
+@media (max-width: 560px) {
+  .emp-times {
+    grid-template-columns: 1fr;
+  }
+
+  .emp-card {
+    padding: 1.1rem;
+  }
+}
+
+/* ---------- Tasks section ---------- */
+
+.emp-tasks {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 1rem;
+}
+
+.emp-task {
+  padding: 1rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+
+.emp-task-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.emp-task h3 {
+  margin: 0;
+  font-size: 1.02rem;
+}
+
+.emp-task-meta {
+  margin: 0.2rem 0 0;
+  font-size: 0.85rem;
+  color: var(--ink-soft);
+}
+
+.emp-task-desc {
+  margin: 0.6rem 0 0;
+  color: var(--ink-soft);
+}
+
+.emp-badge-pending {
+  background: var(--warn-bg);
+  color: var(--warn-text);
+}
+
+.emp-badge-submitted {
+  background: #e3effa;
+  color: #0b4f85;
+}
+
+.emp-badge-approved {
+  background: var(--ok-bg);
+  color: var(--ok-text);
+}
+
+.emp-badge-rejected {
+  background: var(--danger-bg);
+  color: var(--danger-text);
+}
+
+.emp-upload {
+  margin-top: 0.9rem;
+  display: grid;
+  gap: 0.75rem;
+}
+
+.emp-upload-label {
+  display: grid;
+  gap: 0.4rem;
+  font-size: 0.9rem;
+  color: var(--ink-soft);
+}
+
+.emp-proof {
+  display: block;
+  max-width: 100%;
+  max-height: 220px;
+  margin-top: 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  object-fit: contain;
+}
+
+.emp-upload .emp-message,
+.emp-task > .emp-message {
+  margin: 0.75rem 0 0;
+}
+
+/* ---------- Employee dashboard polish ---------- */
+
+/* Today's times as a soft panel */
+:root .emp-times {
+  padding: 1rem 1.25rem;
+  margin-bottom: 1.25rem;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+}
+
+:root .emp-times dt {
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+:root .emp-times dd {
+  font-size: 1.15rem;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Late reason box: the inline style in the JSX needs !important to be overridden */
+:root .emp-upload-label {
+  font-weight: 550;
+  color: var(--ink);
+}
+
+:root #late-reason {
+  border-radius: var(--radius-sm) !important;
+  padding: 0.7rem 0.85rem !important;
+  margin-top: 0.15rem;
+  font-weight: 400;
+}
+
+:root .emp-page input[type="text"]:focus-visible,
+:root #late-reason:focus-visible {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: var(--ring);
+}
+
+:root .emp-page input[type="file"] {
+  font: inherit;
+  font-size: 0.9rem;
+  color: var(--ink-soft);
+}
+
+:root .emp-page input[type="file"]::file-selector-button {
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 500;
+  margin-right: 0.75rem;
+  padding: 0.4rem 0.9rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--ink);
+  cursor: pointer;
+}
+
+:root .emp-page input[type="file"]::file-selector-button:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* Main check-in / check-out button */
+:root .emp-action {
+  padding: 0.95rem;
+  font-size: 1rem;
+}
+
+:root .emp-done {
+  border: 1px solid #abefc6;
+}
+
+/* Task and visit cards */
+:root .emp-tasks {
+  gap: 0.85rem;
+}
+
+:root .emp-task {
+  padding: 1.1rem 1.25rem;
+  background: var(--surface);
+}
+
+:root .emp-task h3 {
+  font-weight: 650;
+  letter-spacing: -0.01em;
+}
+
+:root .emp-task-meta {
+  font-size: 0.82rem;
+}
+
+/* Simulated location checkbox */
+:root .emp-simulate input {
+  accent-color: var(--accent);
+}
+
+/* History table */
+:root .emp-table th,
+:root .emp-table td {
+  padding: 0.7rem 0.6rem;
+}
+
+/* Small screens */
+@media (max-width: 560px) {
+  :root .emp-header {
+    align-items: center;
+  }
+
+  :root .emp-header h1 {
+    font-size: 1.3rem;
+  }
+
+  :root .emp-times {
+    padding: 0.9rem 1rem;
+  }
+}

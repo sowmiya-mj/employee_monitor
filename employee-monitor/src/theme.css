@@ -1,0 +1,242 @@
+/* Global theme: clean and minimal.
+   Layered on top of Login.css, EmployeeDashboard.css and TLDashboard.css
+   (Admin and Manager dashboards use the tl- classes).
+   The ":root" prefix raises specificity, so import order does not matter. */
+
+/* ---------- Design tokens ---------- */
+:root .login-page,
+:root .emp-page,
+:root .tl-page {
+  --ink: #111827;
+  --ink-soft: #6b7280;
+  --paper: #f8fafc;
+  --surface: #ffffff;
+  --accent: #2563eb;
+  --accent-dark: #1d4ed8;
+  --line: #e5e7eb;
+  --ok-bg: #ecfdf3;
+  --ok-text: #067647;
+  --warn-bg: #fffaeb;
+  --warn-text: #b54708;
+  --danger-bg: #fef3f2;
+  --danger-text: #b42318;
+  --danger: #b42318;
+  --info-bg: #eff8ff;
+  --info-text: #175cd3;
+
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --shadow-sm: 0 1px 2px rgba(16, 24, 40, 0.05);
+  --shadow-md: 0 4px 12px rgba(16, 24, 40, 0.08);
+  --ring: 0 0 0 3px rgba(37, 99, 235, 0.25);
+
+  font-family: "Inter", "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ---------- Page headers ---------- */
+:root .emp-header h1,
+:root .tl-header h1 {
+  font-size: 1.5rem;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+}
+
+:root .emp-header p,
+:root .tl-header p {
+  font-size: 0.95rem;
+}
+
+/* ---------- Cards ---------- */
+:root .emp-card,
+:root .tl-card {
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  border-color: var(--line);
+}
+
+:root .emp-card h2,
+:root .tl-card h2 {
+  font-size: 1.05rem;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+}
+
+/* ---------- Buttons ---------- */
+:root .emp-action,
+:root .tl-primary,
+:root .tl-approve,
+:root .login-submit {
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+  box-shadow: var(--shadow-sm);
+  transition: background-color 0.15s ease, box-shadow 0.15s ease,
+    transform 0.05s ease;
+}
+
+:root .emp-action:hover:not(:disabled),
+:root .tl-primary:hover,
+:root .tl-approve:hover,
+:root .login-submit:hover {
+  box-shadow: var(--shadow-md);
+}
+
+:root .emp-action:active:not(:disabled),
+:root .tl-primary:active,
+:root .tl-approve:active,
+:root .login-submit:active {
+  transform: translateY(1px);
+}
+
+:root .emp-signout,
+:root .tl-signout,
+:root .tl-reject {
+  border-radius: var(--radius-sm);
+  font-weight: 500;
+  transition: border-color 0.15s ease, color 0.15s ease,
+    background-color 0.15s ease;
+}
+
+:root .tl-signout:hover,
+:root .emp-signout:hover {
+  background: var(--paper);
+}
+
+/* Keyboard focus ring, same everywhere */
+:root .emp-action:focus-visible,
+:root .tl-primary:focus-visible,
+:root .tl-approve:focus-visible,
+:root .tl-reject:focus-visible,
+:root .tl-signout:focus-visible,
+:root .emp-signout:focus-visible,
+:root .login-submit:focus-visible,
+:root .login-roles button:focus-visible {
+  outline: none;
+  box-shadow: var(--ring);
+}
+
+/* ---------- Form fields ---------- */
+:root .tl-page input[type="text"],
+:root .tl-page input[type="email"],
+:root .tl-page input[type="password"],
+:root .tl-page input[type="number"],
+:root .tl-page input[type="month"],
+:root .tl-page input[type="date"],
+:root .tl-page select,
+:root .tl-page textarea,
+:root .login-form input {
+  border-radius: var(--radius-sm);
+  border-color: var(--line);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+:root .tl-page input:focus-visible,
+:root .tl-page select:focus-visible,
+:root .tl-page textarea:focus-visible,
+:root .login-form input:focus-visible {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: var(--ring);
+}
+
+:root .tl-page label,
+:root .login-form label {
+  color: var(--ink);
+  font-weight: 550;
+}
+
+/* ---------- Tables ---------- */
+:root .tl-table th,
+:root .emp-table th {
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--ink-soft);
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+}
+
+:root .tl-table tbody tr,
+:root .emp-table tbody tr {
+  transition: background-color 0.12s ease;
+}
+
+:root .tl-table tbody tr:hover,
+:root .emp-table tbody tr:hover {
+  background: #f9fafb;
+}
+
+:root .tl-table-wrap {
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+}
+
+/* ---------- Badges / status pills ---------- */
+:root .emp-badge,
+:root .tl-badge,
+:root .tl-status {
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.15rem 0.6rem;
+  border-radius: 999px;
+}
+
+/* ---------- Messages ---------- */
+:root .emp-message,
+:root .tl-error,
+:root .tl-success,
+:root .login-error {
+  border-radius: var(--radius-sm);
+}
+
+/* ---------- Task / review items ---------- */
+:root .emp-task {
+  border-radius: var(--radius-sm);
+  transition: box-shadow 0.15s ease;
+}
+
+:root .emp-task:hover {
+  box-shadow: var(--shadow-sm);
+}
+
+:root .tl-proof,
+:root .emp-proof {
+  border-radius: var(--radius-sm);
+}
+
+/* ---------- Login page ---------- */
+:root .login-intro {
+  background: var(--ink);
+}
+
+:root .login-intro h1 {
+  font-weight: 650;
+  letter-spacing: -0.03em;
+}
+
+:root .login-form {
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-md);
+}
+
+:root .login-form h2 {
+  font-size: 1.35rem;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+}
+
+:root .login-roles button,
+:root .login-demo-buttons button {
+  transition: border-color 0.15s ease, color 0.15s ease,
+    background-color 0.15s ease;
+}
+
+/* ---------- Respect reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  :root .login-page *,
+  :root .emp-page *,
+  :root .tl-page * {
+    transition: none !important;
+  }
+}

@@ -1,0 +1,283 @@
+/* Login page styles */
+
+.login-page {
+  --ink: #0f1b2d;
+  --ink-soft: #4a5568;
+  --paper: #f4f6f8;
+  --surface: #ffffff;
+  --accent: #0b6e99;
+  --accent-dark: #084f6f;
+  --line: #d5dce3;
+  --danger: #b42318;
+
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+}
+
+/* Left side: message */
+.login-intro {
+  background: var(--ink);
+  color: #f4f6f8;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 4rem clamp(2rem, 6vw, 5rem);
+}
+
+.login-intro h1 {
+  font-size: clamp(2rem, 4vw, 3.4rem);
+  line-height: 1.12;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  max-width: 14ch;
+  margin: 0 0 1.5rem;
+}
+
+.login-intro p {
+  font-size: 1.05rem;
+  line-height: 1.6;
+  max-width: 44ch;
+  color: #b9c4d0;
+  margin: 0;
+}
+
+/* Right side: form */
+.login-panel {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 1.75rem;
+  padding: 2rem;
+}
+
+.login-form {
+  width: 100%;
+  max-width: 380px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+}
+
+.login-form h2 {
+  margin: 0 0 1.25rem;
+  font-size: 1.5rem;
+}
+
+.login-form label {
+  font-size: 0.9rem;
+  font-weight: 600;
+  margin-bottom: 0.35rem;
+}
+
+.login-form input {
+  font: inherit;
+  padding: 0.7rem 0.8rem;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  margin-bottom: 1rem;
+  background: #fff;
+  color: var(--ink);
+}
+
+.login-form input:focus-visible {
+  outline: 3px solid rgba(11, 110, 153, 0.35);
+  border-color: var(--accent);
+}
+
+.login-error {
+  margin: 0 0 1rem;
+  padding: 0.6rem 0.8rem;
+  border-radius: 6px;
+  background: #fdecea;
+  color: var(--danger);
+  font-size: 0.9rem;
+}
+
+.login-submit {
+  font: inherit;
+  font-weight: 600;
+  padding: 0.8rem;
+  border: none;
+  border-radius: 6px;
+  background: var(--accent);
+  color: #fff;
+  cursor: pointer;
+}
+
+.login-submit:hover {
+  background: var(--accent-dark);
+}
+
+.login-submit:focus-visible {
+  outline: 3px solid rgba(11, 110, 153, 0.45);
+  outline-offset: 2px;
+}
+
+/* Demo account shortcuts */
+.login-demo {
+  width: 100%;
+  max-width: 380px;
+}
+
+.login-demo p {
+  margin: 0 0 0.5rem;
+  font-size: 0.85rem;
+  color: var(--ink-soft);
+}
+
+.login-demo-buttons {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.login-demo-buttons button {
+  font: inherit;
+  font-size: 0.9rem;
+  padding: 0.45rem 0.9rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.login-demo-buttons button:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.login-demo-buttons button:focus-visible {
+  outline: 3px solid rgba(11, 110, 153, 0.35);
+}
+
+.login-roles {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin-bottom: 1.25rem;
+}
+
+.login-roles button {
+  font: inherit;
+  font-size: 0.9rem;
+  padding: 0.45rem 0.9rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.login-roles button:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.login-roles button.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+.login-roles button:focus-visible {
+  outline: 3px solid rgba(11, 110, 153, 0.35);
+}
+
+/* Mobile: stack the two sections */
+@media (max-width: 800px) {
+  .login-page {
+    grid-template-columns: 1fr;
+  }
+
+  .login-intro {
+    padding: 2.5rem 1.5rem;
+  }
+
+  .login-intro h1 {
+    max-width: none;
+  }
+}
+
+/* ---------- Login polish (clean minimal) ---------- */
+
+/* Small accent bar above the heading */
+:root .login-intro::before {
+  content: "";
+  display: block;
+  width: 40px;
+  height: 4px;
+  margin-bottom: 1.75rem;
+  border-radius: 999px;
+  background: var(--accent);
+}
+
+:root .login-intro p {
+  font-size: 1rem;
+  line-height: 1.65;
+  color: #9ca3af;
+}
+
+/* Role picker as a segmented control */
+:root .login-roles {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 4px;
+  padding: 4px;
+  margin-bottom: 1.5rem;
+  background: #f1f5f9;
+  border-radius: 10px;
+}
+
+:root .login-roles button {
+  padding: 0.5rem 0.25rem;
+  font-size: 0.85rem;
+  font-weight: 500;
+  white-space: nowrap;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--ink-soft);
+}
+
+:root .login-roles button:hover {
+  color: var(--ink);
+}
+
+:root .login-roles button.active {
+  background: var(--surface);
+  color: var(--accent);
+  font-weight: 600;
+  box-shadow: var(--shadow-sm);
+}
+
+/* Form spacing */
+:root .login-form {
+  padding: 2rem 2rem 1.75rem;
+}
+
+:root .login-form h2 {
+  margin-bottom: 1.25rem;
+}
+
+:root .login-form input {
+  padding: 0.7rem 0.85rem;
+  margin-bottom: 1.1rem;
+}
+
+:root .login-form input::placeholder {
+  color: #9ca3af;
+}
+
+:root .login-submit {
+  margin-top: 0.25rem;
+  padding: 0.8rem;
+}
